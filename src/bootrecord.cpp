@@ -33,6 +33,7 @@ QJsonObject Record::toJson() const
     return {
         {"bootId", bootId},
         {"bootedAtMs", bootedAtMs},
+        {"os", os},
         {"kernel", kernel},
         {"biosSec", biosSec},
         {"biosSource", biosSource},
@@ -50,6 +51,7 @@ Record Record::fromJson(const QJsonObject &o)
     Record r;
     r.bootId = o["bootId"].toString();
     r.bootedAtMs = o["bootedAtMs"].toInteger();
+    r.os = o["os"].toString();
     r.kernel = o["kernel"].toString();
     r.biosSec = o["biosSec"].toDouble(-1);
     r.biosSource = o["biosSource"].toString();
@@ -128,6 +130,7 @@ std::optional<Record> readCurrent(bool *finished, QString *error)
     Record r = compute(t, fpdt);
     r.bootId = QString::fromLatin1(readSmallFile(QStringLiteral("/proc/sys/kernel/random/boot_id")));
     r.bootedAtMs = qint64(t.kernelRealtime / 1000);
+    r.os = QSysInfo::prettyProductName();
     r.kernel = QSysInfo::kernelVersion();
     if (r.bootId.isEmpty()) {
         *error = QStringLiteral("cannot read the boot id");

@@ -29,7 +29,10 @@ int main(int argc, char **argv)
     QCommandLineOption shot(QStringLiteral("screenshot"),
                             QStringLiteral("Save the window to an image and exit."),
                             QStringLiteral("file"));
-    parser.addOptions({history, shot});
+    QCommandLineOption page(QStringLiteral("page"),
+                            QStringLiteral("Page to open: boot or system."),
+                            QStringLiteral("name"), QStringLiteral("boot"));
+    parser.addOptions({history, shot, page});
     parser.process(app);
 
     Backend backend(parser.value(history));
@@ -37,6 +40,7 @@ int main(int argc, char **argv)
     QQmlApplicationEngine engine;
     engine.setInitialProperties({
         {QStringLiteral("backend"), QVariant::fromValue(&backend)},
+        {QStringLiteral("startPage"), parser.value(page) == QLatin1String("system") ? 1 : 0},
         {QStringLiteral("releaseText"),
          QStringLiteral("v%1  ·  %2").arg(QStringLiteral(CLAUDEBOOT_VERSION),
                                           QStringLiteral(CLAUDEBOOT_DATE))},

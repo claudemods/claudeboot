@@ -24,7 +24,8 @@ struct Timestamps {
 struct Record {
     QString bootId;
     qint64 bootedAtMs = 0;     // wall clock at kernel start, ms since epoch
-    QString kernel;
+    QString os;                // distribution name from os-release
+    QString kernel;            // kernel release, without the "Linux" prefix
     double biosSec = -1;       // "Last BIOS time"; negative when unavailable
     QString biosSource;        // "acpi-fpdt", "systemd" or empty
     double firmwareSec = 0;

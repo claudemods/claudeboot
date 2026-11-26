@@ -1,4 +1,5 @@
 #include "bootrecord.h"
+#include "sysinfo.h"
 
 #include <QFile>
 #include <QTemporaryDir>
@@ -38,6 +39,22 @@ private slots:
         QVERIFY(r.biosSec < 0);
         QVERIFY(r.biosSource.isEmpty());
     }
+    void pciNames()
+    {
+        const QByteArray ids = "# comment\n"
+                               "1002  Advanced Micro Devices, Inc. [AMD/ATI]\n"
+                               "\t73df  Navi 22 [Radeon RX 6700 XT]\n"
+                               "\t\t1002 0e36  Subsystem\n"
+                               "10de  NVIDIA Corporation\n"
+                               "\t2504  GA106 [GeForce RTX 3060]\n";
+        const auto amd = sysinfo::lookupPci(ids, "0x1002", "0x73DF");
+        QCOMPARE(amd.vendor, "AMD/ATI");
+        QCOMPARE(amd.device, "Radeon RX 6700 XT");
+        // A device listed under another vendor must not match.
+        QVERIFY(sysinfo::lookupPci(ids, "0x1002", "0x2504").device.isEmpty());
+        QCOMPARE(sysinfo::lookupPci(ids, "0x10de", "0x2504").vendor, "NVIDIA Corporation");
+        QVERIFY(sysinfo::lookupPci(ids, "0xffff", "0x0000").vendor.isEmpty());
+    }
     void historyDeduplicatesAndRecovers()
     {
         QTemporaryDir dir;
@@ -49,10 +66,15 @@ private slots:
         QVERIFY(boot::appendHistory(path, r, &error));
         QVERIFY(boot::appendHistory(path, r, &error));
         r.bootId = "b";
+        r.os = "Debian GNU/Linux 13 (trixie)";
+        r.kernel = "6.12.0-1-amd64";
         QVERIFY(boot::appendHistory(path, r, &error));
         QVERIFY(boot::loadHistory(path, &boots, &error));
         QCOMPARE(boots.size(), 2);
         QCOMPARE(boot::Record::fromJson(boots[1].toObject()).totalSec, r.totalSec);
+        const auto second = boot::Record::fromJson(boots[1].toObject());
+        QCOMPARE(second.os, r.os);
+        QCOMPARE(second.kernel, r.kernel);
         QVERIFY(QFile::permissions(path).testFlag(QFile::ReadOther));
 
         QFile f(path);

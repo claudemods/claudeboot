@@ -1,9 +1,11 @@
 #include "backend.h"
 #include "bootrecord.h"
+#include "sysinfo.h"
 
 #include <QDateTime>
 #include <QFile>
 #include <QFileInfo>
+#include <QSysInfo>
 #include <algorithm>
 
 namespace {
@@ -24,6 +26,10 @@ Backend::Backend(QString historyPath, QObject *parent)
     refresh();
     tick();
 }
+
+QString Backend::osName() const { return QSysInfo::prettyProductName(); }
+QString Backend::kernelRelease() const { return QSysInfo::kernelVersion(); }
+QString Backend::architecture() const { return QSysInfo::currentCpuArchitecture(); }
 
 void Backend::refresh()
 {
@@ -65,6 +71,7 @@ void Backend::refresh()
                         ? QStringLiteral("Startup is still in progress.")
                         : liveError;
     }
+    m_specs = sysinfo::collect();
     emit dataChanged();
 }
 

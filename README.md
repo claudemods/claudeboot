@@ -20,6 +20,9 @@
 ## Features
 
 - **Last BIOS time** read from the ACPI firmware table, the same source Windows uses
+- **Operating system and kernel**: distribution name from `os-release` and the full kernel release
+- **System tab**: processor, graphics, memory, storage, motherboard, BIOS and desktop,
+  read without root and without any serial numbers
 - **Live up time** in Task Manager's `d:hh:mm:ss` format
 - **Boot breakdown**: firmware, boot loader, kernel, initrd, userspace
 - **History** of up to 1000 boots with a BIOS time chart
@@ -29,7 +32,8 @@
 
 ## Requirements
 
-- Linux with systemd
+- Linux with systemd (Arch, CachyOS, Debian, Ubuntu, KDE neon, Fedora and others).
+  Distributions without systemd, such as Devuan, are not supported.
 - Qt 6.5 or newer (base and declarative)
 - CMake 3.21+ and a C++20 compiler
 
@@ -126,6 +130,7 @@ Try it without installing:
 | `src/bootrecord.*` | Timing collection and history file, shared by both programs |
 | `src/daemon.cpp` | Recorder service |
 | `src/backend.*`, `src/gui.cpp` | Viewer backend |
+| `src/sysinfo.*` | System specs for the System tab |
 | `qml/` | Interface |
 | `data/` | Service unit, desktop entry, icon |
 | `tests/` | Unit tests |
