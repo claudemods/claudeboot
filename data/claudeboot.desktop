@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=claudeboot
+GenericName=Boot Time Viewer
+Comment=Last BIOS time, boot breakdown and boot history
+Exec=claudeboot
+Icon=claudeboot
+Terminal=false
+Categories=System;Monitor;Qt;
+Keywords=boot;bios;startup;uptime;

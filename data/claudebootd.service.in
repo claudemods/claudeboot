@@ -1,0 +1,30 @@
+[Unit]
+Description=claudeboot boot time recorder
+After=dbus.service
+
+[Service]
+# "simple" so that waiting here never delays the boot being measured.
+Type=simple
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/claudebootd
+StateDirectory=claudeboot
+StateDirectoryMode=0755
+UMask=0022
+
+# Runs as root to own its state directory; all capabilities are dropped.
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target
