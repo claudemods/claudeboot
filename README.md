@@ -4,7 +4,7 @@
 
 # claudeboot
 
-**Windows Task Manager's "Last BIOS time" for Linux, with a full boot history.**
+**"Last BIOS time" for Linux, with a full boot history.**
 
 ![Version](https://img.shields.io/badge/version-1.0-4cc2ff)
 ![Qt](https://img.shields.io/badge/Qt-6.5%2B-41cd52)
